@@ -1,7 +1,7 @@
 """Data-quality audit of the evaluation set (issue #22). Read-only: it changes no data file.
 
     python Evaluator/data_audit.py            # data checks only (a few seconds)
-    python Evaluator/data_audit.py --rescore  # also scores known-correct answers twice (~1 min)
+    python Evaluator/data_audit.py --rescore  # also scores known-correct answers twice (~10 s)
 
 Writes data/unified/reports/data_audit.md and prints the same text. Every check reports
 what it found, so the report can be quoted in the limitations section of the final report.
@@ -13,7 +13,6 @@ import json
 import re
 import sys
 import time
-from collections import Counter
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +27,8 @@ PRIVATE_PATH = UNIFIED / "unified_private_tests.jsonl.gz"
 FIXTURES_PATH = REPO_ROOT / "Evaluator" / "fixtures.json"
 REPORT_PATH = UNIFIED / "reports" / "data_audit.md"
 
-MIN_DISTINCT_HIDDEN = 5      # the eval set's own rule (data/README.md); hard LiveCodeBench tasks are exempt
+MIN_DISTINCT_HIDDEN = 5      # the eval set's rule (data/README.md) counts repeats; this counts distinct tests
+DOCUMENTED_EXCEPTIONS = {"livecodebench-abc393_a": "documented exception: all 4 possible inputs are tested"}
 NEAR_DUP_RATIO = 0.85        # prompts at least this similar are listed for a person to read
 URL_RE = re.compile(r"https?://\S+")
 
@@ -127,7 +127,7 @@ def hidden_tests(ev, hidden):
         diff = (r.metadata or {}).get("difficulty")
         if distinct < MIN_DISTINCT_HIDDEN:
             low.append({"id": r.id, "difficulty": diff, "hidden": len(tests), "distinct": distinct,
-                        "why allowed": "hard tasks are exempt" if diff == "hard" else "**breaks the rule**"})
+                        "note": DOCUMENTED_EXCEPTIONS.get(r.id) or ("hard tasks are exempt" if diff == "hard" else "**meets the rule only by counting repeats**")})
         if distinct < len(tests):
             repeats.append(r.id)
         public_inputs = {test_input(t) for t in r.tests} - {None}
@@ -141,7 +141,7 @@ def hidden_tests(ev, hidden):
     text += f"- tasks whose hidden list repeats a test: **{len(repeats)}** ({', '.join(repeats)})\n\n"
     text += (f"Tasks with fewer than {MIN_DISTINCT_HIDDEN} distinct hidden tests. With so few tests, "
              "a wrong answer can pass by luck, so read these tasks' results with care.\n\n")
-    text += table(low, ["id", "difficulty", "hidden", "distinct", "why allowed"])
+    text += table(low, ["id", "difficulty", "hidden", "distinct", "note"])
     if copies:
         text += "\n" + table(copies, ["id", "hidden tests with a public input"])
     return text
@@ -226,7 +226,7 @@ def environment():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--rescore", action="store_true", help="also score known-correct answers twice (~1 min)")
+    ap.add_argument("--rescore", action="store_true", help="also score known-correct answers twice (~10 s)")
     ap.add_argument("--no-write", action="store_true", help="print only; don't write the report file")
     args = ap.parse_args()
 

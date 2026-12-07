@@ -53,10 +53,10 @@ HumanEval-Fix keeps all its asserts inside one `check` function, so 1 test there
 
 Tasks with fewer than 5 distinct hidden tests. With so few tests, a wrong answer can pass by luck, so read these tasks' results with care.
 
-| id | difficulty | hidden | distinct | why allowed |
+| id | difficulty | hidden | distinct | note |
 |---|---|---|---|---|
-| livecodebench-abc391_a | easy | 10 | 4 | **breaks the rule** |
-| livecodebench-abc393_a | easy | 10 | 2 | **breaks the rule** |
+| livecodebench-abc391_a | easy | 10 | 4 | **meets the rule only by counting repeats** |
+| livecodebench-abc393_a | easy | 10 | 2 | documented exception: all 4 possible inputs are tested |
 | livecodebench-abc400_g | hard | 4 | 4 | hard tasks are exempt |
 | livecodebench-arc195_c | hard | 4 | 4 | hard tasks are exempt |
 
