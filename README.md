@@ -11,7 +11,7 @@ Can a coding assistant fix its own Python solution after seeing a failed test? I
 | Dia Dana | [@DiaHere](https://github.com/DiaHere) | Unified the datasets, built the hidden-test scoring and retry loop, and ran the full benchmark and repeats. |
 | Harold Ponce Saldivar | [@HaroldPonce22](https://github.com/HaroldPonce22) | Built model baselines, the scoring rubric, retry prompts, and the command-line tool that generates the results charts and tables. |
 | Nebiyu Habtemariam | [@nebabtew](https://github.com/nebabtew) | Integrated Anote’s Panacea coding agent, connected it to the shared task loader, and verified the comparison setup with a smoke test. |
-| Viviana Romero | [GitHub handle] | Curated an initial code-generation dataset and built the tracker for token usage and API costs. |
+| Viviana Romero | [@VeritableVivi](https://github.com/VeritableVivi) | Curated an initial code-generation dataset and built the tracker for token usage and API costs. |
 
 ---
 
