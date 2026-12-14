@@ -142,4 +142,4 @@ The [dataset guide](https://github.com/Break-Through-Tech/Anote-1A-building-high
 
 ## 🙏 **Acknowledgements**
 
-Thank you to Anote Challenge Advisor Natan Vidra and AI Studio Coach Bhavya Gopal for guiding the project, and to Break Through Tech for organizing the Fall 2026 AI Studio.
+Thank you to Anote Challenge Advisor Natan Vidra and AI Studio Coaches Haziel Andrade and Bhavya Gopal for guiding the project, and to Break Through Tech for organizing the Fall 2026 AI Studio.
